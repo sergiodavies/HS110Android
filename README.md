@@ -18,22 +18,32 @@ same functions and settings.
 
 ## Installing
 
-**Ready-built APK.** Every push to this repository is built by GitHub Actions. Open the
-**Actions** tab, choose the latest successful **Build APK** run, download the `hs110plugs-apk`
-artifact, unzip it and open `app-debug.apk` on the phone (allow installing from that source when
-Android asks).
+Download `HS110Android-<version>.apk` from the
+[Releases](https://github.com/sergiodavies/HS110Android/releases) page and open it on the phone.
+Android asks you to allow installing apps from the browser or file manager you used; Google Play
+Protect may warn that it does not recognise the app because it is not from the Play Store.
+Updates downloaded from the same page install over the previous version and keep your settings.
 
-**Building it yourself.** Open the folder in Android Studio and press *Run*, or from a terminal
-with the Android SDK installed:
+### Test builds
+
+Every push to the repository also produces a debug APK, under the run's **Artifacts** in the
+**Actions** tab. It is installed as a separate app, "Smart Plugs (debug)", so it can sit next to
+the released one. To build it yourself, open the folder in Android Studio and press *Run*, or with
+the Android SDK installed:
 
 ```sh
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The build is signed with the key in `app/debug.keystore`, which is committed on purpose: every
-build, wherever it is made, can be installed over the previous one without losing settings.
-It is not suitable for publishing in an app store.
+### Making a release (maintainer)
+
+Releases are signed with a private key kept as GitHub repository secrets
+(`RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`,
+`RELEASE_KEY_PASSWORD`). To publish a version: set `versionName` (and increase `versionCode`) in
+`app/build.gradle.kts`, add a section to `CHANGELOG.md`, commit, then push a tag with the same
+version, e.g. `git tag -a v1.0.1 -m "1.0.1" && git push origin v1.0.1`. The workflow builds the
+signed APK and creates the release.
 
 ## Moving the settings over from the Plasma widget
 

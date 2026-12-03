@@ -18,20 +18,41 @@ android {
         versionName = "1.0.0"
     }
 
-    // A fixed key, committed to the repository, so that every build (including the ones
-    // made by GitHub Actions) can be installed over the previous one. Not for app stores.
     signingConfigs {
+        // Fixed key committed to the repository, used only for debug builds, so that every
+        // test build can be installed over the previous one. Not for distribution.
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // Release key: never committed. The GitHub workflow decodes it from a repository
+        // secret and passes its location and passwords in these environment variables.
+        create("release") {
+            System.getenv("RELEASE_KEYSTORE")?.let { path ->
+                storeFile = file(path)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            manifestPlaceholders["appLabel"] = "Smart Plugs"
+            // without the release key (e.g. a local build) the release APK is left unsigned
+            if (System.getenv("RELEASE_KEYSTORE") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+        debug {
+            // a separate app id, so a test build can sit next to the released app
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            manifestPlaceholders["appLabel"] = "Smart Plugs (debug)"
         }
     }
     compileOptions {
