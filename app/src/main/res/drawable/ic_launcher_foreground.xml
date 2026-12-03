@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material "power" (plug) symbol, centred in the adaptive-icon safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.25"
+        android:scaleY="2.25"
+        android:translateX="27"
+        android:translateY="27">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,7V3h-2v4h-4V3H8v4H7.99C6.89,7 6,7.89 6,8.98v5.52L9.5,18v3h5v-3l3.5,-3.51v-5.5c0,-1.1 -0.9,-1.99 -2,-1.99z" />
+    </group>
+</vector>
